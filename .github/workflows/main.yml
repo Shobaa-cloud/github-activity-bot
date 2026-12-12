@@ -1,0 +1,26 @@
+name: Daily Green Contribution
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # Runs automatically every day at 6 AM UTC
+  workflow_dispatch: # Allows you to trigger it manually anytime
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Make Text Entry
+        run: |
+          touch activity_log.txt
+          echo "Automated entry on $(date)" >> activity_log.txt
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add activity_log.txt
+          git commit -m "docs: automatic log update $(date)"
+          git push
